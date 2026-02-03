@@ -63,8 +63,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
           .replaceAll('×', '*')
           .replaceAll('÷', '/');
 
-      // Check for division by zero
-      if (evalExpression.contains('/0')) {
+      // Check for division/modulo by zero
+      if (evalExpression.contains('/0') || evalExpression.contains('%0')) {
         _error = 'Error: Division by zero';
         _result = '';
         return;
@@ -184,13 +184,18 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  // Row 1: C, ÷, ×, -
+                  // Row 1: C, %, ÷, ×
                   Expanded(
                     child: Row(
                       children: [
                         _buildButton(
                           'C',
                           color: Colors.red[400],
+                          textColor: Colors.white,
+                        ),
+                        _buildButton(
+                          '%',
+                          color: Colors.orange[400],
                           textColor: Colors.white,
                         ),
                         _buildButton(
@@ -203,6 +208,16 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           color: Colors.orange[400],
                           textColor: Colors.white,
                         ),
+                      ],
+                    ),
+                  ),
+                  // Row 2: 7, 8, 9, -
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildButton('7'),
+                        _buildButton('8'),
+                        _buildButton('9'),
                         _buildButton(
                           '-',
                           color: Colors.orange[400],
@@ -211,13 +226,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       ],
                     ),
                   ),
-                  // Row 2: 7, 8, 9, +
+                  // Row 3: 4, 5, 6, +
                   Expanded(
                     child: Row(
                       children: [
-                        _buildButton('7'),
-                        _buildButton('8'),
-                        _buildButton('9'),
+                        _buildButton('4'),
+                        _buildButton('5'),
+                        _buildButton('6'),
                         _buildButton(
                           '+',
                           color: Colors.orange[400],
@@ -226,13 +241,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       ],
                     ),
                   ),
-                  // Row 3: 4, 5, 6
+                  // Row 4: 1, 2, 3, (
                   Expanded(
                     child: Row(
                       children: [
-                        _buildButton('4'),
-                        _buildButton('5'),
-                        _buildButton('6'),
+                        _buildButton('1'),
+                        _buildButton('2'),
+                        _buildButton('3'),
                         _buildButton(
                           '(',
                           color: Colors.blue[300],
@@ -241,27 +256,17 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       ],
                     ),
                   ),
-                  // Row 4: 1, 2, 3
-                  Expanded(
-                    child: Row(
-                      children: [
-                        _buildButton('1'),
-                        _buildButton('2'),
-                        _buildButton('3'),
-                        _buildButton(
-                          ')',
-                          color: Colors.blue[300],
-                          textColor: Colors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                  // Row 5: 0, ., =
+                  // Row 5: 0, ., ), =
                   Expanded(
                     child: Row(
                       children: [
                         _buildButton('0'),
                         _buildButton('.'),
+                        _buildButton(
+                          ')',
+                          color: Colors.blue[300],
+                          textColor: Colors.white,
+                        ),
                         Expanded(
                           flex: 2,
                           child: Padding(
